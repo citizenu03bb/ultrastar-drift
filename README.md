@@ -78,7 +78,26 @@ drifts injected into scores it has already declared healthy:
 ultrastar-drift validate "~/Music/Karaoke/songs"
 ```
 
-VALIDATION_NUMBERS
+On a 12-song baseline, against a grid of injected offsets and drifts:
+
+| | |
+|---|---|
+| false alarms on an untouched score | **0 / 12**, 95 % CI [0 ; 24] % |
+| faults of 1 s or more, detected | **64 %** |
+| offset, once detected | recovered to within 0.1–0.4 s (median) |
+| drift, once detected | recovered to about 80 % of its size |
+
+Two things that table says plainly, and that no single number would:
+
+- **It does not cry wolf.** Nothing was flagged on an untouched score. What it
+  reports as broken really is broken.
+- **It misses things, including obvious ones.** A third of the faults of a full
+  second went undetected, and small drifts — under about 0.3 % — are below its
+  resolution: the per-window shifts of a perfectly healthy song already scatter
+  by several hundred milliseconds, which is more than such a drift accumulates
+  over a whole track.
+
+So a repair is worth trusting, and a clean report is not worth much.
 
 **Read any rate it reports as a floor, never as an estimate.** High precision and
 moderate recall means the songs it flags really are broken, and that it misses
@@ -115,6 +134,10 @@ before repairing it, or keep the `.txt.bak` to tell what happened.
   edited its timing by hand section by section, or an audio file with a cut in
   the middle, is not described by that and will not be repaired well — the
   per-window figures printed by `-v` show it, as a fit the windows disagree with.
+- Recovers offsets far better than drifts. Drift is estimated from the slope of
+  a line through eight noisy points, and that estimate is pulled towards zero:
+  expect roughly four fifths of the real drift to be taken out, and a drift
+  below 0.3 % not to be seen at all.
 - Instrumental-heavy or heavily processed vocals give a weaker voicing signal,
   and the detector becomes correspondingly cautious rather than wrong.
 
