@@ -18,8 +18,11 @@ error from one end of the song to the other.
 
 ## Install
 
+Install from GitHub. This project is not published on PyPI:
+
 ```sh
-uv tool install ultrastar-drift      # or: pipx install ultrastar-drift
+uv tool install git+https://github.com/citizenu03bb/ultrastar-drift
+# or: pipx install git+https://github.com/citizenu03bb/ultrastar-drift
 ```
 
 `ffmpeg` must be on the PATH; everything else comes with the package.
